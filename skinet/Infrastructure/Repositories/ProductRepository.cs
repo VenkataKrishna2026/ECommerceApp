@@ -24,6 +24,20 @@ namespace Infrastructure.Repositories
             return await Task.FromResult(product);
         }
 
+        public async Task<bool> DeleteProductAsync(int Id)
+        {
+            var product = await _context.Products.FindAsync(Id);
+            if(product is null)
+            {
+                return await Task.FromResult(false);
+            }
+            else
+            {
+                _context.Products.Remove(product);
+                _context.SaveChanges();
+                return await Task.FromResult(true);
+            }
+        }        
         public async Task<Product?> GetProductByIdAsync(int id)
         {
             return await _context.Products.FindAsync(id);
@@ -32,6 +46,21 @@ namespace Infrastructure.Repositories
         public async Task<IEnumerable<Product?>> GetProductsAsync()
         {
             return await _context.Products.ToListAsync();
+        }
+
+        public async Task<Product?> UpdateProductAsync(Product product)
+        {
+            var existingProduct = _context.Products.Find(product.Id);
+            if(existingProduct is null)
+            {
+                return await Task.FromResult<Product?>(null);
+            }
+            else
+            {
+               _context.Update(existingProduct);
+                _context.SaveChanges();
+                return await Task.FromResult<Product?>(existingProduct);
+            }
         }
     }
 }

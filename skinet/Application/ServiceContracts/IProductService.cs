@@ -11,6 +11,8 @@ namespace Application.ServiceContracts
     {
         Task<IEnumerable<ProductResponseDto?>> GetProductsAsync();
         Task<ProductResponseDto?> GetProductByIdAsync(int id);
-        Task<ProductResponseDto> CreateProductAsync(CreateProductDto createProductDto);
+        Task<ProductResponseDto> CreateProductAsync(ProductRequestDto createProductDto);
+        Task<ProductResponseDto?> UpdateProductAsync(int id, ProductRequestDto updateProductDto);
+        Task<bool> DeleteProductAsync(int Id);
     }
 }

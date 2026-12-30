@@ -23,7 +23,7 @@ namespace Application.Mappers
                 QuantityInStock = product.QuantityInStock   
             };
         }
-        public static Product ToProduct(this CreateProductDto createProductDto)
+        public static Product ToProduct(this ProductRequestDto createProductDto)
         {
             return new Product
             {
@@ -35,7 +35,7 @@ namespace Application.Mappers
                 Brand = createProductDto.ProductBrand,
                 QuantityInStock = createProductDto.QuantityInStock
             };
-        }
+        }        
         
     }
 }

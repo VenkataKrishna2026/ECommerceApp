@@ -11,6 +11,7 @@ namespace Core.RepositoryContracts
         Task<IEnumerable<Product?>> GetProductsAsync();
         Task<Product?> GetProductByIdAsync(int id);
         Task<Product> CreateProductAsync(Product product);
-        
+        Task<Product?> UpdateProductAsync(Product product);
+        Task<bool> DeleteProductAsync(int Id);
     }
 }

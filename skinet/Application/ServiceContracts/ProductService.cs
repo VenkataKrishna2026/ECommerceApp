@@ -17,11 +17,21 @@ namespace Application.ServiceContracts
             _productRepository = productRepository;
         }
 
-        public async Task<ProductResponseDto> CreateProductAsync(CreateProductDto createProductDto)
+        public async Task<ProductResponseDto> CreateProductAsync(ProductRequestDto createProductDto)
         {
             var product = createProductDto.ToProduct();
             var createdProduct = await _productRepository.CreateProductAsync(product);
             return createdProduct.ToProductResponseDto();
+        }
+
+        public async Task<bool> DeleteProductAsync(int Id)
+        {
+            var product = await _productRepository.DeleteProductAsync(Id);
+            if (product is false)
+            {
+                return false;
+            }              
+            return true;
         }
 
         public async Task<ProductResponseDto?> GetProductByIdAsync(int id)
@@ -39,5 +49,18 @@ namespace Application.ServiceContracts
             var products = await _productRepository.GetProductsAsync();
             return products.Select(p => p?.ToProductResponseDto()).ToList();
         }
+
+        public async Task<ProductResponseDto?> UpdateProductAsync(int id, ProductRequestDto updateProductDto)
+        {
+            var product = updateProductDto.ToProduct();
+            product.Id = id;
+            var updatedProduct = await _productRepository.UpdateProductAsync(product);            
+            if(updatedProduct is not null)
+            {
+                return updatedProduct?.ToProductResponseDto();
+            }
+            return new ProductResponseDto();
+        }
+       
     }
 }
