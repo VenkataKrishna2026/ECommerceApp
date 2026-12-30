@@ -13,6 +13,7 @@ namespace Application.DTOs
         public string PictureUrl { get; set; } = string.Empty;
         public  string ProductType { get; set; } = string.Empty;
         public string ProductBrand { get; set; } = string.Empty;
+        public int QuantityInStock { get; set; }
 
     }
 }

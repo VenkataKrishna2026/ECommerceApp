@@ -17,7 +17,10 @@ namespace Application.Mappers
                 Name = product.Name,
                 Description = product.Description,
                 Price = product.Price,
-                PictureUrl = product.PictureUrl
+                PictureUrl = product.PictureUrl,
+                ProductType = product.Type,
+                ProductBrand = product.Brand,
+                QuantityInStock = product.QuantityInStock   
             };
         }
         public static Product ToProduct(this CreateProductDto createProductDto)
@@ -29,7 +32,8 @@ namespace Application.Mappers
                 Price = createProductDto.Price,
                 PictureUrl = createProductDto.PictureUrl,
                 Type = createProductDto.ProductType,
-                Brand = createProductDto.ProductBrand
+                Brand = createProductDto.ProductBrand,
+                QuantityInStock = createProductDto.QuantityInStock
             };
         }
         

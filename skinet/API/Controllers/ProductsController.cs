@@ -30,10 +30,9 @@ public class ProductsController : ControllerBase
         return Ok(product);
     }
     [HttpPost("Create")]
-    public async Task<ActionResult<ProductResponseDto>> CreateProductAsync(ProductResponseDto productDto)
+    public async Task<ActionResult<ProductResponseDto>> CreateProductAsync(CreateProductDto productDto)
     {
-        // Assuming you have a method in your service to create a product
         var createdProduct = await _productService.CreateProductAsync(productDto);
-        return CreatedAtAction(nameof(GetProductByIdAsync), new { id = createdProduct.Id }, createdProduct);
-    } 
+        return Ok(createdProduct);
+    }
 }
