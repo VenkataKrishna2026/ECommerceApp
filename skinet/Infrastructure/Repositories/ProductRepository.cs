@@ -57,6 +57,11 @@ namespace Infrastructure.Repositories
             }
             else
             {
+                existingProduct.Name = product.Name;
+                existingProduct.Description = product.Description;
+                existingProduct.Price = product.Price;
+                existingProduct.PictureUrl = product.PictureUrl;
+                existingProduct.QuantityInStock = product.QuantityInStock;
                _context.Update(existingProduct);
                 _context.SaveChanges();
                 return await Task.FromResult<Product?>(existingProduct);
